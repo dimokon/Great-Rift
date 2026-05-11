@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Great Rift Shuttle - Connecting Kenya. On Time, Every Time.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <%- include('header') %>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <h1>Safe, Comfortable Travel Across Kenya</h1>
+          <p>
+            Nairobi ↔ Eldoret ↔ Kitale ↔ Bungoma ↔ Kapenguria ↔ Malaba and
+            beyond. Daily departures, morning and afternoon.
+          </p>
+          <div class="hero-buttons">
+            <a href="#book" class="btn btn-primary">Book a Seat Now</a>
+            <a href="#parcel" class="btn btn-secondary">Send a Parcel</a>
+          </div>
+          <div class="booking-widget">
+            <form class="booking-form">
+              <select name="from" required>
+                <option value="">From</option>
+                <option value="nairobi">Nairobi</option>
+                <option value="eldoret">Eldoret</option>
+                <option value="kitale">Kitale</option>
+                <option value="bungoma">Bungoma</option>
+                <option value="kapenguria">Kapenguria</option>
+                <option value="malaba">Malaba</option>
+              </select>
+              <select name="to" required>
+                <option value="">To</option>
+                <option value="nairobi">Nairobi</option>
+                <option value="eldoret">Eldoret</option>
+                <option value="kitale">Kitale</option>
+                <option value="bungoma">Bungoma</option>
+                <option value="kapenguria">Kapenguria</option>
+                <option value="malaba">Malaba</option>
+              </select>
+              <input type="date" name="date" required />
+              <input
+                type="number"
+                name="passengers"
+                placeholder="Passengers"
+                min="1"
+                required
+              />
+              <button type="submit" class="btn btn-primary">
+                Search Available Shuttles
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose" class="section">
+      <div class="container">
+        <h2>Why Thousands of Kenyans Travel With Us</h2>
+        <div class="features">
+          <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Safety First</h3>
+            <p>
+              Well-maintained PSV-licensed Nissans & Toyota minibuses.
+              Experienced, vetted drivers on every route.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Punctual Departures</h3>
+            <p>
+              Regular morning and afternoon departures. We leave on time —
+              always.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-dollar-sign"></i>
+            <h3>Affordable Fares</h3>
+            <p>
+              Competitive pricing from as low as KSh 800 on popular routes. No
+              hidden charges.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-box"></i>
+            <h3>Reliable Parcel Delivery</h3>
+            <p>
+              Same-day parcel delivery across all our routes. Fast, tracked, and
+              affordable.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety is Priority -->
+    <section id="safety" class="section bg-light">
+      <div class="container">
+        <h2>Safety is Our Priority</h2>
+        <div class="features">
+          <div class="feature-card">
+            <i class="fas fa-id-card"></i>
+            <h3>Vetted Professional Drivers</h3>
+            <p>
+              All drivers undergo rigorous background checks, safety training,
+              and medical screening to ensure passenger safety.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-wrench"></i>
+            <h3>Regular Vehicle Maintenance</h3>
+            <p>
+              Our fleet undergoes strict monthly inspections. Every vehicle is
+              PSV-certified and roadworthy.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-map-location-dot"></i>
+            <h3>GPS Tracking & Monitoring</h3>
+            <p>
+              Real-time GPS tracking on all vehicles. We monitor speed,
+              compliance, and emergency alerts 24/7.
+            </p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-shield-check"></i>
+            <h3>Full Insurance Coverage</h3>
+            <p>
+              Comprehensive passenger and third-party insurance. Every journey
+              is fully covered for your peace of mind.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section bg-light">
+      <div class="container">
+        <h2>Our Services</h2>
+        <div class="features">
+          <div class="feature-card">
+            <i class="fas fa-bus"></i>
+            <h3>Passenger Transport</h3>
+            <p>
+              Comfortable, reliable shuttle service for business, leisure, and
+              family travel across the Rift Valley and Western Kenya.
+            </p>
+            <a href="#book" class="btn btn-secondary">Book Your Seat</a>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-box"></i>
+            <h3>Parcel & Courier</h3>
+            <p>
+              Secure parcel delivery across all routes, with affordable rates
+              and same-day handling for business and personal shipments.
+            </p>
+            <a href="#contact" class="btn btn-secondary">Send a Parcel</a>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-handshake"></i>
+            <h3>Shuttle Hire</h3>
+            <p>
+              Professional shuttle hire for events, corporate transfers, school
+              trips and private charters with flexible booking options.
+            </p>
+            <a href="#contact" class="btn btn-secondary"
+              >Inquire About Hiring</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Routes & Fares -->
+    <section id="routes" class="section bg-light">
+      <div class="container">
+        <h2>Our Routes — Wherever You're Going, We'll Get You There</h2>
+        <div class="routes-grid">
+          <div class="route-card">
+            <h3>Nairobi ↔ Eldoret</h3>
+            <p>Fare: KSh 1,200</p>
+            <p>Departures: 7:00 AM, 2:00 PM</p>
+            <p>Duration: 6 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Nairobi ↔ Kitale</h3>
+            <p>Fare: KSh 1,500</p>
+            <p>Departures: 7:00 AM, 2:00 PM</p>
+            <p>Duration: 8 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Nairobi ↔ Bungoma</h3>
+            <p>Fare: KSh 1,800</p>
+            <p>Departures: 7:00 AM, 2:00 PM</p>
+            <p>Duration: 9 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Nairobi ↔ Kapenguria</h3>
+            <p>Fare: KSh 2,000</p>
+            <p>Departures: 7:00 AM</p>
+            <p>Duration: 10 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Nairobi ↔ Malaba</h3>
+            <p>Fare: KSh 2,200</p>
+            <p>Departures: 7:00 AM</p>
+            <p>Duration: 11 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Eldoret ↔ Kitale</h3>
+            <p>Fare: KSh 800</p>
+            <p>Departures: 9:00 AM, 4:00 PM</p>
+            <p>Duration: 2 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Eldoret ↔ Bungoma</h3>
+            <p>Fare: KSh 1,000</p>
+            <p>Departures: 9:00 AM, 4:00 PM</p>
+            <p>Duration: 3 hours</p>
+          </div>
+          <div class="route-card">
+            <h3>Eldoret ↔ Webuye / Kimilili / Kanduyi</h3>
+            <p>Fare: KSh 600</p>
+            <p>Departures: 9:00 AM, 4:00 PM</p>
+            <p>Duration: 1.5 hours</p>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary"
+          >View Full Schedule & Fares</a
+        >
+      </div>
+    </section>
+
+    <!-- Parcel Delivery -->
+    <section id="parcel" class="section">
+      <div class="container">
+        <h2>Send Parcels Anywhere We Travel — Fast & Affordable</h2>
+        <div class="parcel-content">
+          <div class="parcel-image">
+            <img src="/parcel.jpg" alt="Parcel Delivery" />
+          </div>
+          <div class="parcel-info">
+            <ul>
+              <li>✅ Same-day delivery on all active routes</li>
+              <li>✅ Affordable rates based on parcel size/weight</li>
+              <li>
+                ✅ Available: Nairobi to Eldoret, Kitale, Bungoma, Kapenguria,
+                Kimilili, Webuye, and more
+              </li>
+              <li>
+                ✅ Drop off at our offices — recipient collects at destination
+                office
+              </li>
+              <li>📞 Call to arrange: 0753 215898 | 0737 096626</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Send a Parcel Today</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shuttle Hire -->
+    <section id="hire" class="section bg-light">
+      <div class="container">
+        <h2>Need a Private Shuttle? We've Got You Covered</h2>
+        <p>
+          Weddings | Corporate Events | School Trips | Group Tours | Airport
+          Transfers
+        </p>
+        <p>
+          Our 11-seater PSV shuttles are available for hire across Kenya.
+          Contact us for a custom quote.
+        </p>
+        <a href="#contact" class="btn btn-primary">Request a Charter Quote</a>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <h2>What Our Passengers Say</h2>
+        <div class="testimonials">
+          <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "I travel Nairobi–Eldoret every month. Great Rift is always on
+              time and the seats are comfortable."
+            </p>
+            <cite>- John Doe, Nairobi to Eldoret</cite>
+          </div>
+          <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "Reliable parcel service. My package arrived the same day without
+              issues."
+            </p>
+            <cite>- Jane Smith, Eldoret to Kitale</cite>
+          </div>
+          <div class="testimonial">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>
+              "Safe and affordable travel. Highly recommend for anyone going to
+              the Rift Valley."
+            </p>
+            <cite>- Michael Johnson, Nairobi to Bungoma</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Book -->
+    <section id="how-to-book" class="section bg-light">
+      <div class="container">
+        <h2>Booking Your Seat Is Simple</h2>
+        <div class="booking-steps">
+          <div class="step">
+            <h3>Step 1: Choose Your Route</h3>
+            <p>Select your departure and arrival points.</p>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="step">
+            <h3>Step 2: Walk into our office OR call 0753 215898</h3>
+            <p>Visit our office or give us a call to book.</p>
+          </div>
+          <div class="arrow">↓</div>
+          <div class="step">
+            <h3>Step 3: Get your seat number & travel comfortably</h3>
+            <p>Receive your ticket and enjoy your journey.</p>
+          </div>
+        </div>
+        <p>
+          <em
+            >Note: Online booking is coming soon — to capture email leads
+            early.</em
+          >
+        </p>
+        <div class="email-capture">
+          <h3>Be the first to know when online booking goes live!</h3>
+          <form class="email-form">
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn-primary">Notify Me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-items">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How do I book a ticket online?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                Use our booking widget at the top of this page. Select your
+                departure town, destination, travel date, and number of
+                passengers, then click "Check Availability." You'll see
+                available trips and can proceed to payment via M-Pesa, card, or
+                bank transfer.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What are your cancellation and refund policies?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                Full refund if cancellation is made 24+ hours before departure.
+                For cancellations within 24 hours, 50% refund may be applied. No
+                refunds once a trip has begun. Reschedule to another trip for
+                free within 30 days.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I send parcels via Great Rift Shuttle?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                Yes! We offer secure parcel delivery across all our routes.
+                Contact our office or call +254 700 123 456 for parcel rates.
+                Rates vary by weight (KES 20-70 per kg depending on route) and
+                contents are insured.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What happens if I miss my departure?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                If you miss your booked departure, you can reschedule to the
+                next available trip at no extra charge, subject to availability.
+                Contact us immediately if you're running late.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Is the shuttle safe for families and children?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                Absolutely. Our vehicles are certified PSVs with safety
+                features, professional drivers, and insurance coverage. Children
+                below 3 years travel free. We prioritize family safety and
+                comfort on every journey.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I hire a shuttle for an event?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                Yes! We offer shuttle hiring for corporate events, weddings,
+                group tours, and team outings. Contact our office at +254 700
+                123 456 or email us to discuss your requirements and get a
+                quote.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What payment methods do you accept?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer" style="display: none">
+              <p>
+                We accept M-Pesa, credit/debit cards, bank transfers, and cash
+                payments at our offices. Online payments are secure and
+                encrypted.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <%- include('footer') %>
+
+    <script>
+      // Hamburger menu toggle
+      const hamburger = document.getElementById("hamburger");
+      const nav = document.querySelector(".nav");
+
+      hamburger.addEventListener("click", () => {
+        nav.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>

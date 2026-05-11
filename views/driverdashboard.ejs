@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Driver Dashboard - Great Rift Shuttle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      .dashboard {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        background-color: #1b5e20;
+        color: white;
+        padding: 20px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .sidebar-logo {
+        display: flex;
+        align-items: center;
+        margin-bottom: 30px;
+        gap: 10px;
+      }
+
+      .sidebar-logo i {
+        font-size: 32px;
+      }
+
+      .sidebar-logo h2 {
+        font-family: "Poppins", sans-serif;
+        font-size: 18px;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+      }
+
+      .sidebar-menu li {
+        margin-bottom: 15px;
+      }
+
+      .sidebar-menu a {
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+      }
+
+      .sidebar-menu a:hover,
+      .sidebar-menu a.active {
+        background-color: #f9a825;
+        color: #212121;
+      }
+
+      .main-content {
+        padding: 30px;
+        overflow-y: auto;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header h1 {
+        font-family: "Poppins", sans-serif;
+        color: #212121;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .btn-logout {
+        background-color: #e74c3c;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+      }
+
+      .btn-logout:hover {
+        background-color: #c0392b;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #1b5e20;
+      }
+
+      .stat-card i {
+        font-size: 32px;
+        color: #1b5e20;
+        margin-bottom: 10px;
+      }
+
+      .stat-card h3 {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .stat-card .number {
+        font-family: "Poppins", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #1b5e20;
+      }
+
+      .section-title {
+        font-family: "Poppins", sans-serif;
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #212121;
+      }
+
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .trip-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 15px;
+        border-left: 4px solid #f9a825;
+      }
+
+      .trip-card h3 {
+        font-family: "Poppins", sans-serif;
+        color: #1b5e20;
+        margin-bottom: 10px;
+      }
+
+      .trip-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .trip-info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #666;
+      }
+
+      .trip-info-item i {
+        color: #1b5e20;
+        font-size: 18px;
+      }
+
+      .btn-action {
+        background-color: #1b5e20;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+      }
+
+      .btn-action:hover {
+        background-color: #145a1a;
+      }
+
+      .status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .status.on-duty {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .status.off-duty {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      .earnings {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+      }
+
+      .earnings-item {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .earnings-item label {
+        color: #666;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .earnings-item .amount {
+        font-family: "Poppins", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1b5e20;
+      }
+
+      @media (max-width: 768px) {
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          height: auto;
+          position: static;
+        }
+
+        .main-content {
+          padding: 15px;
+        }
+
+        .header {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-logo">
+          <i class="fas fa-bus"></i>
+          <h2>Driver</h2>
+        </div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="#dashboard" class="active"
+              ><i class="fas fa-chart-line"></i> Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="#trips"><i class="fas fa-calendar"></i> My Trips</a>
+          </li>
+          <li>
+            <a href="#earnings"><i class="fas fa-money-bill"></i> Earnings</a>
+          </li>
+          <li>
+            <a href="#vehicle"><i class="fas fa-car"></i> Vehicle Info</a>
+          </li>
+          <li>
+            <a href="#performance"><i class="fas fa-star"></i> Performance</a>
+          </li>
+          <li>
+            <a href="#support"><i class="fas fa-headset"></i> Support</a>
+          </li>
+          <li>
+            <a href="#profile"><i class="fas fa-user"></i> Profile</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <div class="header">
+          <div>
+            <h1>Welcome, John Mwangi</h1>
+            <p style="color: #666; margin-top: 5px">
+              License: A123456 | Vehicle: PSV 123ABC
+            </p>
+          </div>
+          <div class="header-right">
+            <span class="status on-duty"
+              ><i class="fas fa-circle"></i> On Duty</span
+            >
+            <button
+              class="btn-logout"
+              onclick="alert('Logout feature coming soon!')"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Today's Distance</h3>
+            <div class="number">142 km</div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-ticket-alt"></i>
+            <h3>Passengers Today</h3>
+            <div class="number">58</div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-money-bill"></i>
+            <h3>Today's Earnings</h3>
+            <div class="number">KSh 4,350</div>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-star"></i>
+            <h3>Rating</h3>
+            <div class="number">4.8 ⭐</div>
+          </div>
+        </div>
+
+        <!-- Today's Trips -->
+        <div class="card">
+          <h2 class="section-title">Today's Assigned Trips</h2>
+
+          <div class="trip-card">
+            <h3>Trip #GRS001 - Nairobi to Eldoret</h3>
+            <div class="trip-info">
+              <div class="trip-info-item">
+                <i class="fas fa-clock"></i>
+                <span>Departure: 07:00 AM</span>
+              </div>
+              <div class="trip-info-item">
+                <i class="fas fa-users"></i>
+                <span>Passengers: 10/11</span>
+              </div>
+              <div class="trip-info-item">
+                <i class="fas fa-road"></i>
+                <span>Distance: 250 km</span>
+              </div>
+              <div class="trip-info-item">
+                <i class="fas fa-stopwatch"></i>
+                <span>Duration: 6 hours</span>
+              </div>
+            </div>
+            <span class="status on-duty">In Progress</span>
+          </div>
+
+          <div class="trip-card">
+            <h3>Trip #GRS002 - Eldoret to Kitale</h3>
+            <div class="trip-info">
+              <div class="trip-info-item">
+                <i class="fas fa-clock"></i>
+                <span>Departure: 02:00 PM</span>
+              </div>
+              <div class="trip-info-item">
+                <i class="fas fa-users"></i>
+                <span>Passengers: 8/11</span>
+              </div>
+              <div class="trip-info-item">
+                <i class="fas fa-road"></i>
+                <span>Distance: 80 km</span>
+              </div>
+              <div class="trip-info-item">
+                <i class="fas fa-stopwatch"></i>
+                <span>Duration: 2 hours</span>
+              </div>
+            </div>
+            <span class="status off-duty">Scheduled</span>
+          </div>
+        </div>
+
+        <!-- Weekly Earnings -->
+        <div class="card">
+          <h2 class="section-title">Weekly Earnings</h2>
+          <div class="earnings">
+            <div class="earnings-item">
+              <label>This Week</label>
+              <div class="amount">KSh 28,400</div>
+            </div>
+            <div class="earnings-item">
+              <label>This Month</label>
+              <div class="amount">KSh 98,200</div>
+            </div>
+            <div class="earnings-item">
+              <label>All Time</label>
+              <div class="amount">KSh 450,800</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle Status -->
+        <div class="card">
+          <h2 class="section-title">Vehicle Information</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+            <div>
+              <p><strong>Registration:</strong> PSV 123ABC</p>
+              <p><strong>Model:</strong> Toyota Hiace 2020</p>
+              <p><strong>Seating:</strong> 11 passengers</p>
+            </div>
+            <div>
+              <p><strong>Last Service:</strong> 15 Mar 2025</p>
+              <p><strong>Insurance:</strong> Valid until 20 Dec 2025</p>
+              <p>
+                <strong>Status:</strong>
+                <span class="status on-duty">Operational</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".sidebar-menu a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          document
+            .querySelectorAll(".sidebar-menu a")
+            .forEach((a) => a.classList.remove("active"));
+          link.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
